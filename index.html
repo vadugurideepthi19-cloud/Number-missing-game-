@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Number Guessing Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .game-box {
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        h1 {
+            margin-bottom: 10px;
+        }
+        input {
+            padding: 8px;
+            width: 80%;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 12px;
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        #result {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-box">
+    <h1>Number Guessing Game</h1>
+    <p>Guess a number between <b>1 and 100</b></p>
+    <input type="number" id="guess" placeholder="Enter your guess">
+    <br>
+    <button onclick="checkGuess()">Check</button>
+    <p id="result"></p>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+
+    function checkGuess() {
+        let userGuess = Number(document.getElementById("guess").value);
+        let result = document.getElementById("result");
+
+        if (!userGuess) {
+            result.innerHTML = "Please enter a number!";
+            result.style.color = "red";
+        } else if (userGuess > randomNumber) {
+            result.innerHTML = "Too High! ⬆️ Try again.";
+            result.style.color = "orange";
+        } else if (userGuess < randomNumber) {
+            result.innerHTML = "Too Low! ⬇️ Try again.";
+            result.style.color = "orange";
+        } else {
+            result.innerHTML = "🎉 Correct! You guessed the number.";
+            result.style.color = "green";
+        }
+    }
+</script>
+
+</body>
+</html>
